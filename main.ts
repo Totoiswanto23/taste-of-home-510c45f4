@@ -12,12 +12,15 @@ import { join } from "node:path";
 const entry =
   "Mum's roast potatoes: parboil, shake till edges fluff, roast in smoking duck fat till sizzling, golden and crackling — then eat three off the tray, purely for quality control.";
 
-// Validate the entry against the bounty gate before writing anything.
+// Validate the entry against the bounty gate before writing anything:
+// one line, 1-200 characters, and not only white space. Count code
+// points ([...entry]) so the em dash counts as the single character
+// the gate sees, not as its three UTF-8 bytes.
 const charCount = [...entry].length;
 if (charCount < 1 || charCount > 200) {
   throw new Error(`Entry must be 1-200 characters, got ${charCount}`);
 }
-if (entry.includes("\n") || entry.includes("\r")) {
+if (/[\r\n]/.test(entry)) {
   throw new Error("Entry must be a single line");
 }
 if (entry.trim().length === 0) {
